@@ -1,0 +1,11 @@
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|p{8cm}|}
+\hline
+\textbf{Model} & \textbf{Architecture} \\ \hline
+XGBoost & Histogram-based gradient boosting, Optuna tuned (max\_depth=4-8, lr=0.01-0.1) \\ \hline
+LSTM & 3-layer LSTM (128-64-32 units), BatchNorm, Dropout (0.2-0.3), Adam (lr=0.001) \\ \hline
+Ensemble & SLSQP optimized soft-voting probability ensemble \\ \hline
+\end{tabular}
+\caption{Model Architectures}
+\end{table}

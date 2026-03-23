@@ -1,0 +1,59 @@
+# Project setup
+project:
+  seed: 42
+  tickers: ['AAPL', 'GOOGL', 'TSLA', 'MSFT', 'NVDA']
+  start_date: '2013-01-01'
+  end_date: '2024-01-01'
+
+# Data splitting (strict dates for non-leakage walk-forward)
+data_split:
+  train_start: '2013-01-01'
+  train_end: '2020-12-31'
+  val_start: '2021-01-01'
+  val_end: '2022-12-31'
+  test_start: '2023-01-01'
+  test_end: '2023-12-31'
+
+# Target
+target:
+  column: 'target_direction' # 1 if tomorrow close > today close, else 0
+
+# Feature Engineering
+features:
+  correlation_threshold: 0.95
+  top_k_features: 40
+  finbert_model: 'ProsusAI/finbert'
+
+# Models Configuration
+models:
+  arima:
+    p_max: 5
+    d_max: 2
+    q_max: 5
+  
+  xgboost:
+    n_trials: 100
+    early_stopping_rounds: 50
+    objective: 'binary:logistic'
+
+  lstm:
+    sequence_length: 60
+    batch_size: 32
+    epochs: 100
+    learning_rate: 0.001
+    patience: 15
+
+  tft:
+    max_encoder_length: 60
+    max_prediction_length: 1
+    hidden_size: 128
+    lstm_layers: 2
+    dropout: 0.15
+    attention_head_size: 4
+    learning_rate: 0.001
+    gradient_clip_val: 0.1
+    max_epochs: 50
+    patience: 10
+
+ensemble:
+  method: 'soft_voting'
